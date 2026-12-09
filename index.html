@@ -1,0 +1,444 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>The Wedding of Satrio & Zahra</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "Georgia", serif;
+            background: #402110;
+            overflow: hidden;
+            width: 100%;
+        }
+
+        /* =========================
+           SPLASH SCREEN
+        ========================== */
+
+        
+#splash {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    z-index: 9999;
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            #713b20 0%,
+            #482310 65%,
+            #2b1309 100%
+        );
+
+    transition: opacity 1s ease, visibility 1s ease;
+}
+
+#splash::before {
+    content: "";
+    position: absolute;
+    inset: 15px;
+
+    border: 1px solid rgba(218, 177, 112, 0.65);
+    border-radius: 180px 180px 0 0;
+
+    pointer-events: none;
+}
+
+#splash::after {
+    content: "❤︎⁠";
+    position: absolute;
+    top: 12%;
+    left: 50%;
+    transform: translateX(-50%);
+
+    color: #e6c18c;
+    font-size: 28px;
+}
+
+.splash-content {
+    position: relative;
+    z-index: 2;
+
+    width: 100%;
+    max-width: 650px;
+    padding: 30px 20px;
+
+    text-align: center;
+}
+
+.small-title {
+    font-family: Georgia, serif;
+    font-size: 12px;
+    letter-spacing: 6px;
+    color: #e8c99e;
+    margin-bottom: 30px;
+}
+
+.wedding-title {
+    font-family: Georgia, serif;
+    font-size: clamp(48px, 10vw, 90px);
+    font-weight: normal;
+    line-height: 1.15;
+
+    color: #fff0d8;
+
+    margin-bottom: 45px;
+    text-shadow: 0 3px 15px rgba(0,0,0,0.3);
+}
+
+.wedding-title span {
+    display: inline-block;
+    font-style: italic;
+}
+
+#openButton {
+    padding: 16px 38px;
+
+    border: 1px solid #e8c18c;
+    border-radius: 50px;
+
+    background: linear-gradient(
+        135deg,
+        #f8e5c6,
+        #d8ad75
+    );
+
+    color: #492510;
+
+    font-family: Georgia, serif;
+    font-size: 12px;
+    letter-spacing: 3px;
+
+    cursor: pointer;
+
+    box-shadow: 0 5px 25px rgba(0,0,0,0.25);
+
+    transition: all 0.3s ease;
+}
+
+#openButton:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(218,177,112,0.3);
+}
+
+#splash.hide {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+@media (max-width: 480px) {
+    #splash::before {
+        inset: 12px;
+        border-radius: 130px 130px 0 0;
+    }
+
+    .splash-content {
+        padding: 20px;
+    }
+
+    .small-title {
+        font-size: 10px;
+        letter-spacing: 4px;
+    }
+
+    .wedding-title {
+        font-size: clamp(43px, 12vw, 60px);
+    }
+
+    #openButton {
+        padding: 14px 30px;
+        font-size: 11px;
+    }
+}
+
+
+        /* BUTTON */
+
+        #openButton {
+            border: none;
+            outline: none;
+			
+			padding: 14px 30px;
+			font-size: 11px;
+
+            background: #ffffff;
+            color: #000000;
+
+
+
+            font-family: Arial, sans-serif;
+
+            letter-spacing: 2px;
+
+            cursor: pointer;
+
+            transition:
+                transform 0.3s ease,
+                background 0.3s ease;
+
+            max-width: 100%;
+        }
+
+        #openButton:hover {
+            background: #ddd;
+            transform: translateY(-3px);
+        }
+
+        /* =========================
+           MAIN CONTENT
+        ========================== */
+
+        #mainContent {
+            display: block;
+
+            width: 100%;
+            min-height: 100vh;
+
+            background: #402110;
+
+            opacity: 0;
+            visibility: hidden;
+
+            transition: opacity 1.5s ease;
+        }
+
+        #mainContent.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .main-text {
+            width: 100%;
+            text-align: center;
+        }
+
+        .main-text img {
+            display: block;
+
+            width: 100%;
+            max-width: 100%;
+
+            height: auto;
+
+            margin: 0 auto;
+            object-fit: contain;
+        }
+
+        /* =========================
+           MUSIC BUTTON
+        ========================== */
+
+        #musicButton {
+            position: fixed;
+
+            right: max(15px, env(safe-area-inset-right));
+            bottom: max(15px, env(safe-area-inset-bottom));
+
+            width: 45px;
+            height: 45px;
+
+            border-radius: 50%;
+            border: none;
+
+            background: #222;
+            color: white;
+
+            font-size: 20px;
+
+            cursor: pointer;
+
+            display: none;
+
+            z-index: 100;
+
+            box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+        }
+
+        /* =========================
+           TABLET
+        ========================== */
+
+        @media (min-width: 600px) {
+            .splash-content {
+                padding: 30px;
+            }
+
+            #musicButton {
+                width: 50px;
+                height: 50px;
+            }
+        }
+
+        /* =========================
+           MOBILE
+        ========================== */
+
+        @media (max-width: 480px) {
+
+            .small-title {
+                margin-bottom: 20px;
+            }
+
+            .wedding-title {
+                margin-bottom: 30px;
+            }
+
+            #openButton {
+                padding: 14px 25px;
+                font-size: 12px;
+            }
+
+            #musicButton {
+                width: 42px;
+                height: 42px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- SPLASH SCREEN -->
+
+    <section id="splash">
+
+        <div class="splash-content">
+
+            <div class="small-title">
+                The Wedding Of
+            </div>
+
+            <h1 class="wedding-title">
+                <span>Satrio</span>
+                &amp;
+                <span>Zahra</span>
+            </h1>
+
+            <button id="openButton">
+                Buka Undangan
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main id="mainContent">
+
+        <div class="main-text">
+
+            <img src="und.png" alt="Undangan Pernikahan Satrio dan Zahra">
+
+        </div>
+
+    </main>
+
+
+    <!-- MUSIC -->
+
+    <audio id="bgm" loop>
+        <source src="bgm.mp3" type="audio/mpeg">
+    </audio>
+
+
+    <!-- MUSIC BUTTON -->
+
+    <button id="musicButton" aria-label="Putar atau jeda musik">
+        ♪
+    </button>
+
+
+    <script>
+
+        const splash = document.getElementById("splash");
+        const openButton = document.getElementById("openButton");
+
+        const mainContent = document.getElementById("mainContent");
+
+        const bgm = document.getElementById("bgm");
+        const musicButton = document.getElementById("musicButton");
+
+
+        /* =========================
+           BUKA UNDANGAN
+        ========================== */
+
+        openButton.addEventListener("click", function () {
+
+            // Tampilkan halaman utama
+            mainContent.classList.add("show");
+
+            // Hilangkan splash screen
+            splash.classList.add("hide");
+
+            // Aktifkan scroll halaman
+            document.body.style.overflow = "auto";
+
+            // Mulai musik
+            bgm.play()
+                .then(() => {
+                    musicButton.style.display = "block";
+                    musicButton.innerHTML = "♪";
+                })
+                .catch(error => {
+                    console.log("Audio tidak dapat diputar:", error);
+                });
+
+        });
+
+
+        /* =========================
+           PLAY / PAUSE MUSIK
+        ========================== */
+
+        musicButton.addEventListener("click", function () {
+
+            if (bgm.paused) {
+
+                bgm.play()
+                    .then(() => {
+                        musicButton.innerHTML = "♪";
+                    })
+                    .catch(error => {
+                        console.log(error);
+                    });
+
+            } else {
+
+                bgm.pause();
+                musicButton.innerHTML = "▶";
+
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>
