@@ -4,6 +4,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+	
+	
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+	<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
+
 
     <title>The Wedding of Satrio & Zahra</title>
 
@@ -89,28 +96,31 @@
 }
 
 .small-title {
-    font-family: Georgia, serif;
-    font-size: 12px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 14px;
     letter-spacing: 6px;
+    text-transform: uppercase;
     color: #e8c99e;
     margin-bottom: 30px;
 }
 
 .wedding-title {
-    font-family: Georgia, serif;
-    font-size: clamp(48px, 10vw, 90px);
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(65px, 10vw, 110px);
     font-weight: normal;
-    line-height: 1.15;
+    line-height: 1.2;
 
     color: #fff0d8;
 
     margin-bottom: 45px;
+    white-space: nowrap;
+
     text-shadow: 0 3px 15px rgba(0,0,0,0.3);
 }
 
 .wedding-title span {
-    display: inline-block;
-    font-style: italic;
+    font-style: normal;
+    display: inline;
 }
 
 #openButton {
@@ -127,8 +137,8 @@
 
     color: #492510;
 
-    font-family: Georgia, serif;
-    font-size: 12px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 15px;
     letter-spacing: 3px;
 
     cursor: pointer;
@@ -296,26 +306,472 @@
            MOBILE
         ========================== */
 
-        @media (max-width: 480px) {
+/* MOBILE LANDSCAPE */
+@media (orientation: landscape) {
+    .splash-content {
+        padding: 10px 20px;
+    }
 
-            .small-title {
-                margin-bottom: 20px;
-            }
+    .small-title {
+        font-size: 10px;
+        margin-bottom: 10px;
+        letter-spacing: 4px;
+    }
 
-            .wedding-title {
-                margin-bottom: 30px;
-            }
+    .wedding-title {
+        font-size: clamp(42px, 9vh, 72px);
+        white-space: nowrap;
+        margin-bottom: 18px;
+        line-height: 1.1;
+    }
 
-            #openButton {
-                padding: 14px 25px;
-                font-size: 12px;
-            }
+    #openButton {
+        padding: 10px 28px;
+        font-size: 12px;
+    }
 
-            #musicButton {
-                width: 42px;
-                height: 42px;
-            }
-        }
+    #splash::after {
+        top: 5%;
+        font-size: 20px;
+    }
+}
+
+/* LANDSCAPE LAYAR KECIL */
+@media (max-height: 400px) and (orientation: landscape) {
+    .wedding-title {
+        font-size: clamp(35px, 10vh, 48px);
+        margin-bottom: 12px;
+    }
+
+    .small-title {
+        margin-bottom: 5px;
+    }
+
+    #openButton {
+        padding: 8px 25px;
+    }
+
+    #splash::before {
+        inset: 8px;
+    }
+}
+
+
+
+
+/* =========================
+   ORNAMENT FRAME
+========================= */
+
+#splash {
+    isolation: isolate;
+}
+
+#splash::before {
+    z-index: 0;
+    border: 1px solid rgba(230, 194, 139, 0.55);
+    box-shadow:
+        inset 0 0 20px rgba(220, 174, 111, 0.08),
+        0 0 15px rgba(220, 174, 111, 0.08);
+}
+
+/* =========================
+   FLOWER ORNAMENT
+========================= */
+
+.flower {
+    position: absolute;
+    z-index: 1;
+    color: #f2d7ae;
+    text-shadow: 0 0 20px rgba(255, 211, 155, 0.4);
+    pointer-events: none;
+}
+
+.flower-top {
+    top: -45px;
+    left: -35px;
+    font-size: clamp(120px, 24vw, 230px);
+    opacity: 0.8;
+    transform: rotate(-25deg);
+    animation: flowerFloat 7s ease-in-out infinite;
+}
+
+.flower-bottom {
+    bottom: -55px;
+    right: -30px;
+    font-size: clamp(130px, 25vw, 250px);
+    opacity: 0.75;
+    transform: rotate(35deg);
+    animation: flowerFloat 8s ease-in-out infinite reverse;
+}
+
+.leaf {
+    position: absolute;
+    z-index: 1;
+    color: #d5a96d;
+    font-size: 90px;
+    opacity: 0.55;
+    pointer-events: none;
+}
+
+.leaf-one {
+    top: 12%;
+    left: 5%;
+    transform: rotate(-35deg);
+}
+
+.leaf-two {
+    bottom: 12%;
+    right: 5%;
+    transform: rotate(145deg);
+}
+
+/* =========================
+   SPARKLE ANIMATION
+========================= */
+
+.sparkle {
+    position: absolute;
+    z-index: 2;
+    color: #ffe2a8;
+    pointer-events: none;
+    animation: sparkle 3s ease-in-out infinite;
+}
+
+.sparkle-one {
+    top: 27%;
+    left: 22%;
+    font-size: 20px;
+}
+
+.sparkle-two {
+    top: 38%;
+    right: 18%;
+    font-size: 16px;
+    animation-delay: 1s;
+}
+
+.sparkle-three {
+    bottom: 30%;
+    left: 15%;
+    font-size: 15px;
+    animation-delay: 1.5s;
+}
+
+.sparkle-four {
+    bottom: 22%;
+    right: 25%;
+    font-size: 22px;
+    animation-delay: 0.5s;
+}
+
+@keyframes sparkle {
+    0%, 100% {
+        opacity: 0.2;
+        transform: scale(0.6) rotate(0deg);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.3) rotate(45deg);
+    }
+}
+
+/* =========================
+   FALLING PETALS
+========================= */
+
+.petal {
+    position: absolute;
+    z-index: 1;
+    top: -50px;
+    color: #f4d9b5;
+    opacity: 0;
+    pointer-events: none;
+
+    animation: falling 12s linear infinite;
+}
+
+.petal-one {
+    left: 20%;
+    animation-delay: 0s;
+    font-size: 22px;
+}
+
+.petal-two {
+    left: 55%;
+    animation-delay: 4s;
+    font-size: 18px;
+}
+
+.petal-three {
+    left: 80%;
+    animation-delay: 7s;
+    font-size: 24px;
+}
+
+@keyframes falling {
+    0% {
+        top: -5%;
+        opacity: 0;
+        transform: translateX(0) rotate(0deg);
+    }
+
+    15% {
+        opacity: 0.8;
+    }
+
+    85% {
+        opacity: 0.7;
+    }
+
+    100% {
+        top: 105%;
+        opacity: 0;
+        transform: translateX(80px) rotate(300deg);
+    }
+}
+
+/* =========================
+   WEDDING RINGS
+========================= */
+
+.wedding-rings {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 15px;
+    color: #e8c18c;
+    font-size: 38px;
+    line-height: 1;
+}
+
+.wedding-rings span:first-child {
+    margin-right: -10px;
+}
+
+.wedding-rings span:last-child {
+    margin-left: -10px;
+}
+
+/* =========================
+   ENTRANCE ANIMATION
+========================= */
+
+.small-title {
+    animation: fadeDown 1.5s ease both;
+}
+
+.wedding-rings {
+    animation: fadeDown 1.2s ease both;
+}
+
+.wedding-title {
+    animation: nameAppear 2s ease both;
+}
+
+@keyframes fadeDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes nameAppear {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes flowerFloat {
+    0%, 100% {
+        transform: translateY(0) rotate(-20deg);
+    }
+
+    50% {
+        transform: translateY(-12px) rotate(-15deg);
+    }
+}
+
+/* =========================
+   BEAUTIFUL BUTTON
+========================= */
+
+#openButton {
+    position: relative;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+
+    min-width: 220px;
+    padding: 13px 35px;
+
+    border: 1px solid #f4d6a6;
+    border-radius: 50px;
+
+    background: linear-gradient(
+        120deg,
+        #f8e5c6,
+        #d5a66e,
+        #f8e5c6
+    );
+
+    background-size: 200% 100%;
+
+    color: #492510;
+
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 14px;
+    letter-spacing: 3px;
+
+    cursor: pointer;
+    overflow: hidden;
+
+    box-shadow:
+        0 5px 20px rgba(0,0,0,0.3),
+        0 0 20px rgba(231, 191, 131, 0.2);
+
+    animation: buttonGlow 3s ease-in-out infinite;
+    transition: transform 0.3s ease;
+}
+
+#openButton::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 50%;
+    height: 100%;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255,255,255,0.65),
+        transparent
+    );
+
+    transform: skewX(-25deg);
+    animation: buttonShine 4s ease-in-out infinite;
+}
+
+.button-text,
+.button-arrow {
+    position: relative;
+    z-index: 1;
+}
+
+.button-arrow {
+    font-size: 19px;
+    line-height: 1;
+    animation: arrowDown 1.5s ease-in-out infinite;
+}
+
+#openButton:hover {
+    transform: translateY(-4px) scale(1.03);
+}
+
+@keyframes buttonGlow {
+    0%, 100% {
+        box-shadow: 0 5px 20px rgba(0,0,0,0.3),
+                    0 0 10px rgba(231,191,131,0.15);
+    }
+
+    50% {
+        box-shadow: 0 5px 25px rgba(0,0,0,0.3),
+                    0 0 25px rgba(231,191,131,0.4);
+    }
+}
+
+@keyframes buttonShine {
+    0%, 65% {
+        left: -100%;
+    }
+
+    100% {
+        left: 160%;
+    }
+}
+
+@keyframes arrowDown {
+    0%, 100% {
+        transform: translateY(-2px);
+    }
+
+    50% {
+        transform: translateY(4px);
+    }
+}
+
+/* =========================
+   LANDSCAPE
+========================= */
+
+@media (orientation: landscape) {
+    .flower-top {
+        font-size: 120px;
+        top: -35px;
+        left: -20px;
+    }
+
+    .flower-bottom {
+        font-size: 130px;
+        bottom: -35px;
+        right: -20px;
+    }
+
+    .leaf {
+        font-size: 55px;
+    }
+
+    .wedding-rings {
+        font-size: 27px;
+        margin-bottom: 7px;
+    }
+
+    .small-title {
+        margin-bottom: 8px;
+    }
+
+    .wedding-title {
+        margin-bottom: 12px;
+    }
+
+    #openButton {
+        padding: 8px 28px;
+        min-width: 190px;
+        gap: 2px;
+    }
+
+    .button-arrow {
+        font-size: 15px;
+    }
+}
+
+/* =========================
+   REDUCE MOTION
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+    }
+}
 
     </style>
 </head>
@@ -325,17 +781,50 @@
     <!-- SPLASH SCREEN -->
 
     <section id="splash">
+	
+		
+<!-- ORNAMEN BUNGA -->
+<div class="flower flower-top">
+    ❀
+</div>
+
+<div class="flower flower-bottom">
+    ❀
+</div>
+
+<!-- ORNAMEN DAUN -->
+<div class="leaf leaf-one">❧</div>
+<div class="leaf leaf-two">❧</div>
+
+<!-- KILAUAN -->
+<div class="sparkle sparkle-one">✦</div>
+<div class="sparkle sparkle-two">✧</div>
+<div class="sparkle sparkle-three">✦</div>
+<div class="sparkle sparkle-four">✧</div>
+
+<!-- KELopak BUNGA -->
+<div class="petal petal-one">❋</div>
+<div class="petal petal-two">✿</div>
+<div class="petal petal-three">❀</div>
+
 
         <div class="splash-content">
+		
+		
+<div class="wedding-rings">
+    <span>♡</span>
+    <span>♡</span>
+</div>
+
 
             <div class="small-title">
                 The Wedding Of
             </div>
 
             <h1 class="wedding-title">
-                <span>Satrio</span>
+                <span>Satrio </span>
                 &amp;
-                <span>Zahra</span>
+                <span> Zahra</span>
             </h1>
 
             <button id="openButton">
